@@ -13,6 +13,8 @@
     "test": "jest",
     "build": "rolldown -c",
     "format": "prettier --write .",
+    "cli": "npm run build && node dist/cli.js",
+    "ci": "npm run build && npm run test",
     "prepublishOnly": "bun run build"
   },
   "keywords": [],
