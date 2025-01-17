@@ -20,8 +20,12 @@ jobs:
         uses: oven-sh/setup-bun@v1
         with:
           registry-url: https://npm.pkg.github.com/
+          scope: "@joelvaneenwyk"
       - run: bun install
       - run: bun ci
-      - run: bun publish
+      - name: Publish
+        run: bun publish --registry https://npm.pkg.github.com
         env:
           NPM_CONFIG_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUN_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
