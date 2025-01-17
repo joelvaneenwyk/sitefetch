@@ -11,7 +11,7 @@
   "type": "module",
   "scripts": {
     "test": "jest",
-    "build": "rm -rf dist && rolldown -c",
+    "build": "rolldown -c",
     "format": "prettier --write .",
     "prepublishOnly": "bun run build"
   },
