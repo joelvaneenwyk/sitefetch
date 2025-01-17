@@ -1,5 +1,9 @@
 {
-  "name": "sitefetch",
+  "name": "@joelvaneenwyk/sitefetch",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joelvaneenwyk/sitefetch.git"
+  },
   "version": "0.0.16",
   "description": "Fetch an entire site and save it as a text file",
   "bin": "./dist/cli.js",
