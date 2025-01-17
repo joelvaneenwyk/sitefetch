@@ -3,11 +3,11 @@
  * https://jestjs.io/docs/configuration
  */
 
-import type {Config} from 'jest';
+import type { Config } from "jest"
 
 const config: Config = {
   preset: "ts-jest",
-  
+
   // The test environment that will be used for testing
   testEnvironment: "jest-environment-node",
 
@@ -192,4 +192,4 @@ const config: Config = {
   // watchman: true,
 }
 
-export default config;
+export default config
