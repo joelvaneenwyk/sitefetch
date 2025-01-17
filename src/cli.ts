@@ -45,19 +45,19 @@ cli
 
     const totalTokenCount = pagesArr.reduce(
       (acc, page) => acc + encode(page.content).length,
-      0
+      0,
     )
 
     logger.info(
       `Total token count for ${pages.size} pages: ${formatNumber(
-        totalTokenCount
-      )}`
+        totalTokenCount,
+      )}`,
     )
 
     if (flags.outfile) {
       const output = serializePages(
         pages,
-        flags.outfile.endsWith(".json") ? "json" : "text"
+        flags.outfile.endsWith(".json") ? "json" : "text",
       )
       fs.mkdirSync(path.dirname(flags.outfile), { recursive: true })
       fs.writeFileSync(flags.outfile, output, "utf8")

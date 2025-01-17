@@ -10,7 +10,7 @@ import type { Options, FetchSiteResult } from "./types.ts"
 
 export async function fetchSite(
   url: string,
-  options: Options
+  options: Options,
 ): Promise<FetchSiteResult> {
   const fetcher = new Fetcher(options)
 
@@ -42,7 +42,7 @@ class Fetcher {
     logger.info(
       `Started fetching ${c.green(url)} with a concurrency of ${
         this.#queue.concurrency
-      }`
+      }`,
     )
 
     await this.#fetchPage(url, {
@@ -58,7 +58,7 @@ class Fetcher {
     url: string,
     options: {
       skipMatch?: boolean
-    }
+    },
   ) {
     const { host, pathname } = new URL(url)
 
@@ -133,7 +133,7 @@ class Fetcher {
     if (extraUrls.length > 0) {
       for (const url of extraUrls) {
         this.#queue.add(() =>
-          this.#fetchPage(url, { ...options, skipMatch: false })
+          this.#fetchPage(url, { ...options, skipMatch: false }),
         )
       }
     }
@@ -182,7 +182,7 @@ class Fetcher {
 
 export function serializePages(
   pages: FetchSiteResult,
-  format: "json" | "text"
+  format: "json" | "text",
 ): string {
   if (format === "json") {
     return JSON.stringify([...pages.values()])
@@ -194,7 +194,7 @@ export function serializePages(
   <title>${page.title}</title>
   <url>${page.url}</url>
   <content>${page.content}</content>
-</page>`.trim()
+</page>`.trim(),
     )
     .join("\n\n")
 }
