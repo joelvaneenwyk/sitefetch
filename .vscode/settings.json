@@ -1,0 +1,7 @@
+{
+  "jest.useJest30": true,
+  "jest.outputConfig": "test-results-based",
+  "jest.debugMode": true,
+  "jest.enable": true,
+  "jest.jestCommandLine": "bun run test"
+}
